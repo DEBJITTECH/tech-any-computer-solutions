@@ -1388,3 +1388,190 @@ html[data-theme="light"] .live-output-panel {
     display: none;
   }
 }
+
+
+/* Ticket Tracker & Admin Portal */
+.tracker-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.tracker-form input {
+  width: 100%;
+  padding: 0.6rem 0.78rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-size: 0.86rem;
+}
+.tracker-result {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  font-size: 0.84rem;
+}
+.status-tag {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.status-pending { background: rgba(255, 183, 3, 0.16); color: var(--amber); }
+.status-confirmed { background: rgba(0, 212, 255, 0.16); color: var(--cyan); }
+.status-in_progress { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+.status-ready { background: rgba(34, 197, 94, 0.2); color: var(--green); }
+.status-completed { background: rgba(34, 197, 94, 0.24); color: var(--green); }
+.status-cancelled { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+
+.admin-login-card {
+  max-width: 480px;
+  margin: 2rem auto;
+  padding: 2rem;
+  text-align: center;
+}
+.admin-login-card h1 {
+  font-family: var(--font-display);
+  margin: 0.35rem 0 0.6rem;
+  font-size: 1.7rem;
+}
+.admin-login-card p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+.admin-login-form {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+.admin-login-form input {
+  flex: 1;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+}
+.admin-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.admin-top-bar h1 {
+  font-family: var(--font-display);
+  margin: 0.2rem 0 0;
+}
+.admin-top-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+.admin-controls {
+  padding: 1rem;
+  display: flex;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.admin-controls input {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+}
+.admin-controls select {
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+}
+.admin-bookings-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.admin-booking-card {
+  padding: 1.25rem;
+}
+.admin-booking-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.admin-booking-head h3 {
+  font-family: var(--font-display);
+  margin: 0.2rem 0 0;
+  font-size: 1.15rem;
+}
+.admin-booking-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.45rem 1rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+.admin-booking-notes {
+  margin: 0 0 0.85rem;
+  font-size: 0.86rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+}
+.admin-booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.admin-status-select {
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+.admin-empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+.admin-quotes-section {
+  padding: 1.35rem;
+}
+.admin-quotes-section h2 {
+  font-family: var(--font-display);
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+.admin-quotes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.admin-quote-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+}

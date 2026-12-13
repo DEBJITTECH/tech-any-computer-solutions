@@ -1,7 +1,10 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  publish = "."
+  publish = "public"
+
+[functions]
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/*"

@@ -579,6 +579,7 @@
             >
               <input type="hidden" name="form-name" value="service-booking" />
               <input type="hidden" name="ticket-id" id="hidden-ticket-id" value="" />
+              <input type="hidden" name="estimated-quote" id="hidden-estimated-quote" value="" />
               <input type="hidden" name="subject" value="New Booking Request — Tech Any Computer Solutions" />
               <p class="sr-only" hidden>
                 <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
@@ -721,6 +722,18 @@
 
             <div class="history-panel glass-card">
               <div class="history-head">
+                <h4>Track Repair / Booking Status</h4>
+              </div>
+              <form id="tracker-form" class="tracker-form">
+                <input type="text" id="tracker-ticket" placeholder="Ticket ID (e.g. TA-261213-1234)" required />
+                <input type="tel" id="tracker-phone" placeholder="Mobile or last 4 digits" required />
+                <button type="submit" class="btn btn-outline btn-sm">Check Live Status</button>
+              </form>
+              <div id="tracker-result" class="tracker-result" hidden></div>
+            </div>
+
+            <div class="history-panel glass-card">
+              <div class="history-head">
                 <h4>Recent Bookings (This Browser)</h4>
                 <button type="button" class="text-btn" id="clear-bookings-btn">Clear</button>
               </div>
@@ -817,6 +830,7 @@
           <li><a href="tel:+917781955847">Call: 077819 55847</a></li>
           <li><a href="https://www.youtube.com/channel/UCUTZQCl3F_dCCey_AJEK4EA" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
           <li><a href="https://www.google.com/search?q=TECH+ANY+COMPUTER+SOLUTIONS" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
+          <li><a href="admin.html">Admin Portal</a></li>
         </ul>
       </div>
     </div>

@@ -171,6 +171,25 @@
     let selectedDevice = "Laptop";
     let deviceMultiplier = 1;
 
+    let currentState = { selectedDevice: "Laptop", names: [], minTotal: 0, maxTotal: 0, hoursTotal: 0, cappedSpeed: 0 };
+
+    function logEstimatorLead(state) {
+      if (!state.names.length) return;
+      fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          device: state.selectedDevice,
+          services: state.names,
+          estMinInr: state.minTotal,
+          estMaxInr: state.maxTotal,
+          estHours: state.hoursTotal,
+          speedGainPct: state.cappedSpeed,
+        }),
+      }).catch(() => {});
+    }
+
     function recalc() {
       const checked = checkboxes.filter((cb) => cb.checked);
       let minTotal = 0;
@@ -222,8 +241,11 @@
         waBtn.href = buildWhatsAppUrl(waMsg);
       }
 
-      return { selectedDevice, names, minTotal, maxTotal, hoursTotal };
+      currentState = { selectedDevice, names, minTotal, maxTotal, hoursTotal, cappedSpeed };
+      return currentState;
     }
+
+    waBtn?.addEventListener("click", () => logEstimatorLead(currentState));
 
     deviceBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -261,8 +283,12 @@
           }
         }
         if (notesField && state.names.length) {
-          notesField.value = `KPI Estimate (${state.selectedDevice}): ${state.names.join(", ")} | Est: ₹${state.minTotal.toLocaleString("en-IN")}–₹${state.maxTotal.toLocaleString("en-IN")} (~${state.hoursTotal} hrs)`;
+          const quoteSummary = `₹${state.minTotal.toLocaleString("en-IN")}–₹${state.maxTotal.toLocaleString("en-IN")} (~${state.hoursTotal} hrs)`;
+          notesField.value = `KPI Estimate (${state.selectedDevice}): ${state.names.join(", ")} | Est: ${quoteSummary}`;
+          const hiddenQuote = qs("#hidden-estimated-quote");
+          if (hiddenQuote) hiddenQuote.value = quoteSummary;
         }
+        logEstimatorLead(state);
         qs("#booking")?.scrollIntoView({ behavior: "smooth" });
         showToast("Estimator configuration copied into the Booking Form!");
       });
@@ -453,22 +479,51 @@
       const submitBtn = qs("#submit-booking-btn");
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "Confirming Slot…";
+        submitBtn.textContent = "Saving to Database…";
       }
 
-      const body = new URLSearchParams(new FormData(form)).toString();
-      let remoteSaved = false;
-      if (window.location.hostname.endsWith("netlify.app")) {
-        try {
-          const res = await fetch("/", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body,
-          });
-          remoteSaved = res.ok;
-        } catch {
-          remoteSaved = false;
+      const estimatedQuote = qs("#hidden-estimated-quote")?.value || "";
+      let dbSaved = false;
+      let savedTicketId = data.ticketId;
+
+      try {
+        const apiRes = await fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ticketId: data.ticketId,
+            name: data.name,
+            phone: data.phone,
+            area: data.area,
+            device: data.device,
+            service: data.service,
+            mode: data.mode,
+            preferredDate: data.date,
+            timeSlot: data.slot,
+            notes: data.notes,
+            estimatedQuote,
+            source: "website",
+          }),
+        });
+        if (apiRes.ok) {
+          const payload = await apiRes.json();
+          if (payload?.booking?.ticketId) {
+            savedTicketId = payload.booking.ticketId;
+            data.ticketId = savedTicketId;
+          }
+          dbSaved = true;
         }
+      } catch {
+        dbSaved = false;
+      }
+
+      if (window.location.hostname.endsWith("netlify.app")) {
+        const formBody = new URLSearchParams(new FormData(form)).toString();
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formBody,
+        }).catch(() => {});
       }
 
       const existing = loadBookings();
@@ -484,9 +539,14 @@
       if (confirmedWaLink) confirmedWaLink.href = buildWhatsAppUrl(latestTicketText);
       if (confirmationCard) confirmationCard.hidden = false;
 
+      const trackerTicketInput = qs("#tracker-ticket");
+      const trackerPhoneInput = qs("#tracker-phone");
+      if (trackerTicketInput) trackerTicketInput.value = data.ticketId;
+      if (trackerPhoneInput) trackerPhoneInput.value = data.phone;
+
       if (statusNote) {
-        statusNote.textContent = remoteSaved
-          ? `Booking ${data.ticketId} saved! Click "Send Ticket to WhatsApp" for instant technician confirmation.`
+        statusNote.textContent = dbSaved
+          ? `Booking ${data.ticketId} saved to our database! You can track its status anytime or send it to WhatsApp.`
           : `Ticket ${data.ticketId} generated locally! Click "Send Ticket to WhatsApp" to send immediately.`;
       }
 
@@ -531,6 +591,47 @@
     }
 
     renderBookings();
+  }
+
+  // 8b. Live Ticket Tracker (GET /api/bookings)
+  function initTicketTracker() {
+    const form = qs("#tracker-form");
+    const ticketInput = qs("#tracker-ticket");
+    const phoneInput = qs("#tracker-phone");
+    const resultEl = qs("#tracker-result");
+    if (!form || !resultEl) return;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const ticket = (ticketInput?.value || "").trim().toUpperCase();
+      const phone = (phoneInput?.value || "").trim();
+      if (!ticket || !phone) return;
+
+      resultEl.hidden = false;
+      resultEl.textContent = "Checking database…";
+      try {
+        const res = await fetch(
+          `/api/bookings?ticket=${encodeURIComponent(ticket)}&phone=${encodeURIComponent(phone)}`
+        );
+        const data = await res.json();
+        if (!res.ok || !data.booking) {
+          resultEl.innerHTML = `<span style="color:#f87171">${data.error || "Ticket not found."}</span>`;
+          return;
+        }
+        const b = data.booking;
+        const statusLabel = String(b.status || "pending").replace("_", " ").toUpperCase();
+        resultEl.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem">
+            <strong class="mono text-amber">${b.ticketId}</strong>
+            <span class="status-tag status-${b.status} mono">${statusLabel}</span>
+          </div>
+          <div><strong>${b.service}</strong> (${b.device})</div>
+          <div style="color:var(--text-muted)">${b.area} • ${b.preferredDate} (${b.timeSlot})</div>
+        `;
+      } catch {
+        resultEl.innerHTML = `<span style="color:#f87171">Could not reach status server. Try again or WhatsApp +91 77819 55847.</span>`;
+      }
+    });
   }
 
   // 9. FAQ Accordion
@@ -605,6 +706,7 @@
     initServices();
     initCoverageChecker();
     initBookingForm();
+    initTicketTracker();
     initFaq();
     initWhatsAppWidget();
   });
