@@ -1,18 +1,25 @@
 {
   "name": "tech-any-computer-solutions",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
+  "description": "Official full-stack service website, interactive KPI estimator, booking tracker, reviews API, and admin portal for Tech Any Computer Solutions (Karandih, Jamshedpur).",
+  "main": "public/app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "npx netlify dev",
+    "deploy": "npx netlify deploy --prod"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DEBJITTECH/tech-any-computer-solutions.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "computer-repair",
+    "jamshedpur",
+    "netlify-functions",
+    "netlify-blobs",
+    "booking-system"
+  ],
+  "author": "DEBJIT DHAL — Tech Any Computer Solutions",
+  "license": "MIT",
   "type": "commonjs",
   "bugs": {
     "url": "https://github.com/DEBJITTECH/tech-any-computer-solutions/issues"
