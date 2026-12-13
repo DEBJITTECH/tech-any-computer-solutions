@@ -145,12 +145,48 @@
       .join("");
   }
 
+  function renderReviews(reviews) {
+    const el = qs("#admin-reviews-list");
+    if (!el) return;
+    if (!reviews.length) {
+      el.innerHTML = `<p class="empty-history">No customer reviews yet.</p>`;
+      return;
+    }
+    el.innerHTML = reviews
+      .map(
+        (r) => `
+        <div class="admin-quote-row">
+          <div>
+            <strong>${escapeHtml(r.author)}</strong> (${escapeHtml(r.locality)}) — <span class="text-amber">${"★".repeat(Number(r.rating || 5))}</span>
+            <div style="color:var(--text-muted)">${escapeHtml(r.comment)}</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm admin-del-rev-btn" data-id="${escapeHtml(r.id)}">Delete</button>
+        </div>`
+      )
+      .join("");
+
+    el.querySelectorAll(".admin-del-rev-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          await apiFetch(`/api/reviews?id=${encodeURIComponent(btn.dataset.id)}`, {
+            method: "DELETE",
+          });
+          showToast("Review deleted");
+          await loadDashboard();
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+    });
+  }
+
   async function loadDashboard() {
     const status = qs("#admin-status-filter")?.value || "all";
     const q = qs("#admin-search")?.value || "";
-    const data = await apiFetch(
-      `/api/admin/bookings?status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}`
-    );
+    const [data, revData] = await Promise.all([
+      apiFetch(`/api/admin/bookings?status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}`),
+      fetch("/api/reviews").then((r) => r.json()).catch(() => ({ reviews: [] })),
+    ]);
 
     cachedBookings = data.bookings || [];
     qs("#adm-total").textContent = String(data.counts?.total ?? 0);
@@ -162,6 +198,7 @@
 
     renderBookings(cachedBookings);
     renderQuotes(data.quotes || []);
+    renderReviews(revData.reviews || []);
   }
 
   function exportCsv() {

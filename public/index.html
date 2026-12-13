@@ -70,9 +70,9 @@
       <nav class="nav-desktop" aria-label="Primary Navigation">
         <a href="#kpi-lab" class="nav-link">Live KPI Lab</a>
         <a href="#services" class="nav-link">Services</a>
-        <a href="#coverage" class="nav-link">Service Area</a>
+        <a href="#repair-gallery" class="nav-link">Repair Gallery</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
         <a href="#booking" class="nav-link">Book Repair</a>
-        <a href="#faq" class="nav-link">FAQ</a>
       </nav>
 
       <div class="header-actions">
@@ -95,9 +95,9 @@
       <nav aria-label="Mobile Navigation" class="mobile-nav-list">
         <a href="#kpi-lab" class="mobile-nav-link">Live KPI Lab</a>
         <a href="#services" class="mobile-nav-link">Services</a>
-        <a href="#coverage" class="mobile-nav-link">Service Area</a>
+        <a href="#repair-gallery" class="mobile-nav-link">Repair Gallery</a>
+        <a href="#reviews" class="mobile-nav-link">Reviews</a>
         <a href="#booking" class="mobile-nav-link">Book Repair</a>
-        <a href="#faq" class="mobile-nav-link">FAQ</a>
         <div class="mobile-drawer-ctas">
           <a href="#booking" class="btn btn-primary mobile-cta-close">Book Service Slot</a>
           <a href="https://wa.me/917781955847?text=Hi%20Tech%20Any%20Computer%20Solutions%2C%20I%20want%20to%20book%20a%20computer%20service." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Chat on WhatsApp</a>
@@ -498,6 +498,145 @@
       </div>
     </section>
 
+    <!-- Repair Work Gallery -->
+    <section class="section" id="repair-gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">// INSIDE OUR KARANDIH WORKBENCH</span>
+          <h2>Real Repair Work, ESD Precision &amp; Hardware Craft</h2>
+          <p>Click any photo to inspect our diagnostic, motherboard, thermal cooling, battery/screen, and custom PC work up close.</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="gallery-card glass-card" data-full="assets/motherboard-diagnostics.jpg" data-caption="IC-Level Motherboard & Power Rail Diagnostics (Multimeter & Rework Station)">
+            <img src="assets/motherboard-diagnostics.jpg" alt="Laptop motherboard IC diagnostics with multimeter and rework station" loading="lazy" />
+            <figcaption>
+              <span class="mono text-cyan">DIAGNOSTICS</span>
+              <strong>Motherboard &amp; Power Rail Testing</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card glass-card" data-full="assets/thermal-paste-repair.jpg" data-caption="CPU/GPU Thermal Compound Replacement & Cooling Fan Service">
+            <img src="assets/thermal-paste-repair.jpg" alt="Thermal paste application and laptop cooling heatsink service" loading="lazy" />
+            <figcaption>
+              <span class="mono text-amber">COOLING</span>
+              <strong>Thermal Paste &amp; Heatsink Cleanup</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card glass-card" data-full="assets/screen-battery-repair.jpg" alt="Laptop screen and battery replacement workbench" data-caption="Precision Laptop Display Panel & Battery Replacement">
+            <img src="assets/screen-battery-repair.jpg" alt="Laptop display and battery replacement on ESD repair mat" loading="lazy" />
+            <figcaption>
+              <span class="mono text-cyan">HARDWARE</span>
+              <strong>Display Panel &amp; Battery Swap</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card glass-card" data-full="assets/hardware-upgrade.jpg" data-caption="NVMe M.2 SSD & DDR4/DDR5 RAM Upgrade with Clean OS Migration">
+            <img src="assets/hardware-upgrade.jpg" alt="NVMe SSD and RAM installation" loading="lazy" />
+            <figcaption>
+              <span class="mono text-green">UPGRADE</span>
+              <strong>NVMe SSD &amp; RAM Boost</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card glass-card" data-full="assets/repair-bench.jpg" data-caption="Full Laptop Disassembly, Hardware Health Graphs & ESD Bench">
+            <img src="assets/repair-bench.jpg" alt="Open laptop servicing on anti-static workbench" loading="lazy" />
+            <figcaption>
+              <span class="mono text-cyan">WORKBENCH</span>
+              <strong>System Diagnostics &amp; Servicing</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card glass-card" data-full="assets/custom-pc.jpg" data-caption="Clean Cable-Managed Custom Desktop & Workstation Assembly">
+            <img src="assets/custom-pc.jpg" alt="Custom desktop PC and workstation build" loading="lazy" />
+            <figcaption>
+              <span class="mono text-amber">CUSTOM PC</span>
+              <strong>Workstation &amp; Gaming Builds</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Customer Reviews & Ratings -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">// CUSTOMER REVIEWS &amp; FEEDBACK</span>
+          <h2>Trusted by Laptop &amp; PC Owners Across Jamshedpur</h2>
+          <p>Read real repair feedback or share your experience after a service visit.</p>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="reviews-main">
+            <div class="reviews-summary-bar glass-card">
+              <div class="reviews-score">
+                <span class="reviews-avg mono" id="reviews-avg">5.0</span>
+                <div>
+                  <div class="reviews-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <span class="reviews-count" id="reviews-count">Loading reviews…</span>
+                </div>
+              </div>
+              <a href="https://www.google.com/search?q=TECH+ANY+COMPUTER+SOLUTIONS" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                View Google Profile ↗
+              </a>
+            </div>
+
+            <div class="reviews-grid" id="reviews-grid"></div>
+          </div>
+
+          <aside class="review-form-card glass-card">
+            <h3>Leave a Customer Review</h3>
+            <p class="review-form-sub">Had your laptop or PC serviced with us? Share honest feedback for fellow Jamshedpur customers.</p>
+            <form id="review-form" novalidate>
+              <div class="form-field">
+                <label>Your Rating *</label>
+                <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Star Rating">
+                  <button type="button" class="star-btn active" data-rating="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn active" data-rating="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn active" data-rating="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn active" data-rating="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn active" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <input type="hidden" id="rev-rating" value="5" />
+              </div>
+              <div class="form-field">
+                <label for="rev-author">Your Name *</label>
+                <input type="text" id="rev-author" placeholder="e.g. Priya Kumari" required minlength="2" />
+              </div>
+              <div class="form-field">
+                <label for="rev-locality">Area / Locality *</label>
+                <input type="text" id="rev-locality" value="Karandih, Jamshedpur" required />
+              </div>
+              <div class="form-field">
+                <label for="rev-service">Service Taken</label>
+                <select id="rev-service">
+                  <option value="SSD & RAM Upgrades">SSD &amp; RAM Upgrades</option>
+                  <option value="Laptop & Desktop Repair">Laptop &amp; Desktop Repair</option>
+                  <option value="OS Installation & Software Troubleshooting">OS Installation &amp; Troubleshooting</option>
+                  <option value="Data Recovery & Backup Setup">Data Recovery &amp; Backup</option>
+                  <option value="Virus & Malware Removal">Virus &amp; Malware Removal</option>
+                  <option value="Custom PC Building">Custom PC Building</option>
+                  <option value="Remote IT Support">Remote IT Support</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="rev-ticket">Booking Ticket ID (Optional — adds Verified badge)</label>
+                <input type="text" id="rev-ticket" placeholder="e.g. TA-261213-1234" />
+              </div>
+              <div class="form-field">
+                <label for="rev-comment">Your Review *</label>
+                <textarea id="rev-comment" rows="3" placeholder="Tell others about the repair speed, pricing, and experience..." required minlength="10"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" id="submit-review-btn" style="width:100%">Submit Review</button>
+              <p class="form-status-note" id="review-status-note" aria-live="polite"></p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- Local Coverage & YouTube Tech Channel -->
     <section class="section" id="coverage">
       <div class="container coverage-grid">
@@ -875,6 +1014,16 @@
       </svg>
       <span class="wa-fab-label">WhatsApp</span>
     </button>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox-modal" id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="Repair Photo Preview">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content glass-card">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+      <img src="" alt="" id="lightbox-img" />
+      <p id="lightbox-caption"></p>
+    </div>
   </div>
 
   <!-- Toast Notification -->

@@ -634,7 +634,154 @@
     });
   }
 
-  // 9. FAQ Accordion
+  // 9. Gallery Lightbox
+  function initGalleryLightbox() {
+    const modal = qs("#gallery-lightbox");
+    const img = qs("#lightbox-img");
+    const cap = qs("#lightbox-caption");
+    const closeBtn = qs("#lightbox-close");
+    const backdrop = qs("#lightbox-backdrop");
+    if (!modal || !img || !cap) return;
+
+    const close = () => {
+      modal.hidden = true;
+    };
+
+    qsa("#gallery-grid .gallery-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        img.src = card.dataset.full || "";
+        img.alt = card.dataset.caption || "Workshop Photo";
+        cap.textContent = card.dataset.caption || "";
+        modal.hidden = false;
+      });
+    });
+
+    closeBtn?.addEventListener("click", close);
+    backdrop?.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) close();
+    });
+  }
+
+  // 10. Live Customer Reviews (/api/reviews)
+  function initReviews() {
+    const grid = qs("#reviews-grid");
+    const avgEl = qs("#reviews-avg");
+    const countEl = qs("#reviews-count");
+    const form = qs("#review-form");
+    const starBtns = qsa("#star-picker .star-btn");
+    const ratingInput = qs("#rev-rating");
+    const statusNote = qs("#review-status-note");
+
+    if (!grid) return;
+
+    const escapeHtml = (str) =>
+      String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+
+    function setStars(val) {
+      if (ratingInput) ratingInput.value = String(val);
+      starBtns.forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.rating) <= val);
+      });
+    }
+
+    starBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setStars(Number(btn.dataset.rating || 5)));
+    });
+
+    async function loadReviews() {
+      try {
+        const res = await fetch("/api/reviews");
+        if (!res.ok) throw new Error("Failed");
+        const data = await res.json();
+        const reviews = data.reviews || [];
+        if (avgEl) avgEl.textContent = Number(data.avgRating || 5).toFixed(1);
+        if (countEl) countEl.textContent = `Based on ${data.count ?? reviews.length} customer reviews`;
+
+        grid.innerHTML = reviews
+          .map((r) => {
+            const stars = "★".repeat(Math.max(1, Math.min(5, Number(r.rating || 5))));
+            const dt = r.createdAt
+              ? new Date(r.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+              : "";
+            return `
+              <article class="review-card glass-card">
+                <div class="review-card-head">
+                  <div>
+                    <div class="review-author">${escapeHtml(r.author)}</div>
+                    <div class="review-meta">${escapeHtml(r.locality)} • ${escapeHtml(dt)}</div>
+                  </div>
+                  <div class="review-stars-badge" aria-label="${Number(r.rating)} out of 5 stars">${stars}</div>
+                </div>
+                <p class="review-comment">“${escapeHtml(r.comment)}”</p>
+                <div class="review-tags">
+                  <span class="review-service-pill">${escapeHtml(r.service)}</span>
+                  ${r.verifiedBooking ? `<span class="badge badge-success">VERIFIED BOOKING</span>` : ""}
+                </div>
+              </article>`;
+          })
+          .join("");
+      } catch {
+        if (countEl) countEl.textContent = "Reviews temporarily unavailable";
+      }
+    }
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const author = qs("#rev-author")?.value.trim() || "";
+      const locality = qs("#rev-locality")?.value.trim() || "Jamshedpur";
+      const service = qs("#rev-service")?.value || "Laptop & Desktop Repair";
+      const ticketId = qs("#rev-ticket")?.value.trim() || "";
+      const comment = qs("#rev-comment")?.value.trim() || "";
+      const rating = Number(ratingInput?.value || 5);
+
+      if (author.length < 2 || comment.length < 10) {
+        if (statusNote) statusNote.textContent = "Please enter your name and a review of at least 10 characters.";
+        return;
+      }
+
+      const btn = qs("#submit-review-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Submitting…";
+      }
+
+      try {
+        const res = await fetch("/api/reviews", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ author, locality, service, rating, comment, ticketId }),
+        });
+        const payload = await res.json();
+        if (!res.ok) {
+          if (statusNote) statusNote.textContent = payload.error || "Could not submit review.";
+        } else {
+          form.reset();
+          const locInput = qs("#rev-locality");
+          if (locInput) locInput.value = "Karandih, Jamshedpur";
+          setStars(5);
+          if (statusNote) statusNote.textContent = "Thank you! Your review is now live.";
+          showToast("Customer review published!");
+          await loadReviews();
+        }
+      } catch {
+        if (statusNote) statusNote.textContent = "Network error while saving review.";
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Submit Review";
+        }
+      }
+    });
+
+    loadReviews();
+  }
+
+  // 11. FAQ Accordion
   function initFaq() {
     const items = qsa("#faq-list .faq-item");
     items.forEach((item) => {
@@ -707,6 +854,8 @@
     initCoverageChecker();
     initBookingForm();
     initTicketTracker();
+    initGalleryLightbox();
+    initReviews();
     initFaq();
     initWhatsAppWidget();
   });
