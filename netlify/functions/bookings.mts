@@ -1,7 +1,27 @@
+import { getStore } from "@netlify/blobs";
 import type { Config } from "@netlify/functions";
-import { getDatabase } from "@netlify/database";
 
-const db = getDatabase();
+export interface BookingRecord {
+  ticketId: string;
+  customerName: string;
+  phone: string;
+  area: string;
+  device: string;
+  service: string;
+  mode: string;
+  preferredDate: string;
+  timeSlot: string;
+  notes: string;
+  estimatedQuote: string;
+  status: string;
+  source: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+function getBookingsStore() {
+  return getStore({ name: "techany-bookings", consistency: "strong" });
+}
 
 function normalizeIndianPhone(raw: string): string | null {
   const digits = raw.replace(/\D/g, "");
@@ -16,6 +36,8 @@ function generateTicketId(dateStr: string): string {
 }
 
 export default async (req: Request) => {
+  const store = getBookingsStore();
+
   if (req.method === "GET") {
     const url = new URL(req.url);
     const ticket = (url.searchParams.get("ticket") || "").trim().toUpperCase();
@@ -29,35 +51,35 @@ export default async (req: Request) => {
       );
     }
 
-    const last4 = phoneDigits.slice(-4);
-    const rows = await db.sql`
-      SELECT
-        ticket_id AS "ticketId",
-        customer_name AS "customerName",
-        area,
-        device,
-        service,
-        mode,
-        preferred_date AS "preferredDate",
-        time_slot AS "timeSlot",
-        estimated_quote AS "estimatedQuote",
-        status,
-        created_at AS "createdAt",
-        updated_at AS "updatedAt"
-      FROM bookings
-      WHERE UPPER(ticket_id) = ${ticket}
-        AND RIGHT(phone, 4) = ${last4}
-      LIMIT 1
-    `;
+    const record = (await store.get(ticket, {
+      type: "json",
+      consistency: "strong",
+    })) as BookingRecord | null;
 
-    if (!rows.length) {
+    const last4 = phoneDigits.slice(-4);
+    if (!record || !record.phone.endsWith(last4)) {
       return Response.json(
         { error: "No booking found matching that Ticket ID and phone number." },
         { status: 404 }
       );
     }
 
-    return Response.json({ booking: rows[0] });
+    return Response.json({
+      booking: {
+        ticketId: record.ticketId,
+        customerName: record.customerName,
+        area: record.area,
+        device: record.device,
+        service: record.service,
+        mode: record.mode,
+        preferredDate: record.preferredDate,
+        timeSlot: record.timeSlot,
+        estimatedQuote: record.estimatedQuote,
+        status: record.status,
+        createdAt: record.createdAt,
+        updatedAt: record.updatedAt,
+      },
+    });
   }
 
   if (req.method === "POST") {
@@ -91,58 +113,37 @@ export default async (req: Request) => {
     }
 
     const requestedTicket = String(body.ticketId || "").trim().toUpperCase();
-    const ticketId = /^TA-\d{6}-\d{4}$/.test(requestedTicket)
+    let ticketId = /^TA-\d{6}-\d{4}$/.test(requestedTicket)
       ? requestedTicket
       : generateTicketId(preferredDate);
 
-    const [created] = await db.sql`
-      INSERT INTO bookings (
-        ticket_id,
-        customer_name,
-        phone,
-        area,
-        device,
-        service,
-        mode,
-        preferred_date,
-        time_slot,
-        notes,
-        estimated_quote,
-        status,
-        source
-      ) VALUES (
-        ${ticketId},
-        ${customerName},
-        ${phone},
-        ${area},
-        ${device},
-        ${service},
-        ${mode},
-        ${preferredDate},
-        ${timeSlot},
-        ${notes},
-        ${estimatedQuote},
-        'pending',
-        ${source}
-      )
-      RETURNING
-        id,
-        ticket_id AS "ticketId",
-        customer_name AS "customerName",
-        phone,
-        area,
-        device,
-        service,
-        mode,
-        preferred_date AS "preferredDate",
-        time_slot AS "timeSlot",
-        notes,
-        estimated_quote AS "estimatedQuote",
-        status,
-        created_at AS "createdAt"
-    `;
+    const now = new Date().toISOString();
+    const record: BookingRecord = {
+      ticketId,
+      customerName,
+      phone,
+      area,
+      device,
+      service,
+      mode,
+      preferredDate,
+      timeSlot,
+      notes,
+      estimatedQuote,
+      status: "pending",
+      source,
+      createdAt: now,
+      updatedAt: now,
+    };
 
-    return Response.json({ ok: true, booking: created }, { status: 201 });
+    const firstWrite = await store.setJSON(ticketId, record, { onlyIfNew: true });
+    if (!firstWrite.modified) {
+      ticketId = generateTicketId(preferredDate);
+      record.ticketId = ticketId;
+      await store.setJSON(ticketId, record);
+    }
+
+    return Response.json({ ok: true, booking: record }, { status: 201 });
   }
 
   return Response.json({ error: "Method not allowed" }, { status: 405 });

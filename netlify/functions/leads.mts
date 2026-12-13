@@ -1,26 +1,42 @@
+import { getStore } from "@netlify/blobs";
 import type { Config } from "@netlify/functions";
-import { getDatabase } from "@netlify/database";
 
-const db = getDatabase();
+function getQuotesStore() {
+  return getStore({ name: "techany-quotes", consistency: "strong" });
+}
+
+function getBookingsStore() {
+  return getStore({ name: "techany-bookings", consistency: "strong" });
+}
 
 export default async (req: Request) => {
   if (req.method === "GET") {
-    const [bookingStats] = await db.sql`
-      SELECT
-        COUNT(*)::int AS "totalBookings",
-        COUNT(*) FILTER (WHERE status = 'completed')::int AS "completedBookings",
-        COUNT(*) FILTER (WHERE status IN ('pending', 'confirmed', 'in_progress', 'ready'))::int AS "activeBookings"
-      FROM bookings
-    `;
-    const [quoteStats] = await db.sql`
-      SELECT COUNT(*)::int AS "totalQuotes" FROM quote_logs
-    `;
+    const bookingsStore = getBookingsStore();
+    const quotesStore = getQuotesStore();
+
+    const [{ blobs: bookingBlobs }, { blobs: quoteBlobs }] = await Promise.all([
+      bookingsStore.list(),
+      quotesStore.list(),
+    ]);
+
+    const bookingEntries = await Promise.all(
+      bookingBlobs.slice(0, 100).map((b) => bookingsStore.get(b.key, { type: "json" }))
+    );
+
+    let completedBookings = 0;
+    let activeBookings = 0;
+    for (const item of bookingEntries) {
+      const rec = item as { status?: string } | null;
+      if (!rec) continue;
+      if (rec.status === "completed") completedBookings += 1;
+      else if (rec.status && rec.status !== "cancelled") activeBookings += 1;
+    }
 
     return Response.json({
-      totalBookings: Number(bookingStats?.totalBookings || 0),
-      completedBookings: Number(bookingStats?.completedBookings || 0),
-      activeBookings: Number(bookingStats?.activeBookings || 0),
-      totalQuotes: Number(quoteStats?.totalQuotes || 0),
+      totalBookings: bookingBlobs.length,
+      completedBookings,
+      activeBookings,
+      totalQuotes: quoteBlobs.length,
     });
   }
 
@@ -40,27 +56,22 @@ export default async (req: Request) => {
     const estMaxInr = Math.max(estMinInr, Math.round(Number(body.estMaxInr || 0)));
     const estHours = Math.max(0, Math.round(Number(body.estHours || 0)));
     const speedGainPct = Math.max(0, Math.min(100, Math.round(Number(body.speedGainPct || 0))));
+    const createdAt = new Date().toISOString();
+    const key = `${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
-    const [logged] = await db.sql`
-      INSERT INTO quote_logs (
-        device,
-        services_json,
-        est_min_inr,
-        est_max_inr,
-        est_hours,
-        speed_gain_pct
-      ) VALUES (
-        ${device},
-        ${JSON.stringify(services)},
-        ${estMinInr},
-        ${estMaxInr},
-        ${estHours},
-        ${speedGainPct}
-      )
-      RETURNING id, created_at AS "createdAt"
-    `;
+    const quotesStore = getQuotesStore();
+    await quotesStore.setJSON(key, {
+      id: key,
+      device,
+      servicesJson: JSON.stringify(services),
+      estMinInr,
+      estMaxInr,
+      estHours,
+      speedGainPct,
+      createdAt,
+    });
 
-    return Response.json({ ok: true, lead: logged }, { status: 201 });
+    return Response.json({ ok: true, lead: { id: key, createdAt } }, { status: 201 });
   }
 
   return Response.json({ error: "Method not allowed" }, { status: 405 });

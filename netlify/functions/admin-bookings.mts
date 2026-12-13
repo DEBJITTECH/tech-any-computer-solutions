@@ -1,8 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
+import { getStore } from "@netlify/blobs";
 import type { Config } from "@netlify/functions";
-import { getDatabase } from "@netlify/database";
-
-const db = getDatabase();
+import type { BookingRecord } from "./bookings.mts";
 
 const VALID_STATUSES = new Set([
   "pending",
@@ -12,6 +11,14 @@ const VALID_STATUSES = new Set([
   "completed",
   "cancelled",
 ]);
+
+function getBookingsStore() {
+  return getStore({ name: "techany-bookings", consistency: "strong" });
+}
+
+function getQuotesStore() {
+  return getStore({ name: "techany-quotes", consistency: "strong" });
+}
 
 function isAuthorized(req: Request): { ok: boolean; misconfigured?: boolean } {
   const expected = Netlify.env.get("ADMIN_PIN");
@@ -37,48 +44,37 @@ export default async (req: Request) => {
     return Response.json({ error: "Invalid Admin PIN." }, { status: 401 });
   }
 
+  const bookingsStore = getBookingsStore();
+
   if (req.method === "GET") {
     const url = new URL(req.url);
     const statusFilter = (url.searchParams.get("status") || "all").trim();
     const search = (url.searchParams.get("q") || "").trim().toLowerCase();
 
-    const allBookings = await db.sql`
-      SELECT
-        id,
-        ticket_id AS "ticketId",
-        customer_name AS "customerName",
-        phone,
-        area,
-        device,
-        service,
-        mode,
-        preferred_date AS "preferredDate",
-        time_slot AS "timeSlot",
-        notes,
-        estimated_quote AS "estimatedQuote",
-        status,
-        source,
-        created_at AS "createdAt",
-        updated_at AS "updatedAt"
-      FROM bookings
-      ORDER BY created_at DESC
-      LIMIT 200
-    `;
+    const quotesStore = getQuotesStore();
+    const [{ blobs: bookingBlobs }, { blobs: quoteBlobs }] = await Promise.all([
+      bookingsStore.list(),
+      quotesStore.list(),
+    ]);
 
-    const quotes = await db.sql`
-      SELECT
-        id,
-        device,
-        services_json AS "servicesJson",
-        est_min_inr AS "estMinInr",
-        est_max_inr AS "estMaxInr",
-        est_hours AS "estHours",
-        speed_gain_pct AS "speedGainPct",
-        created_at AS "createdAt"
-      FROM quote_logs
-      ORDER BY created_at DESC
-      LIMIT 50
-    `;
+    const [bookingItems, quoteItems] = await Promise.all([
+      Promise.all(
+        bookingBlobs.map((b) => bookingsStore.get(b.key, { type: "json", consistency: "strong" }))
+      ),
+      Promise.all(
+        quoteBlobs
+          .slice(-50)
+          .map((q) => quotesStore.get(q.key, { type: "json", consistency: "strong" }))
+      ),
+    ]);
+
+    const allBookings = (bookingItems.filter(Boolean) as BookingRecord[]).sort((a, b) =>
+      String(b.createdAt).localeCompare(String(a.createdAt))
+    );
+
+    const quotes = (quoteItems.filter(Boolean) as Array<Record<string, unknown>>).sort((a, b) =>
+      String(b.createdAt || "").localeCompare(String(a.createdAt || ""))
+    );
 
     const counts = {
       total: allBookings.length,
@@ -87,7 +83,7 @@ export default async (req: Request) => {
       in_progress: allBookings.filter((r) => r.status === "in_progress").length,
       ready: allBookings.filter((r) => r.status === "ready").length,
       completed: allBookings.filter((r) => r.status === "completed").length,
-      quotes: quotes.length,
+      quotes: quoteBlobs.length,
     };
 
     const filtered = allBookings.filter((row) => {
@@ -119,21 +115,23 @@ export default async (req: Request) => {
       return Response.json({ error: "Valid ticketId and status are required." }, { status: 400 });
     }
 
-    const updated = await db.sql`
-      UPDATE bookings
-      SET status = ${status}, updated_at = NOW()
-      WHERE UPPER(ticket_id) = ${ticketId}
-      RETURNING
-        ticket_id AS "ticketId",
-        status,
-        updated_at AS "updatedAt"
-    `;
+    const existing = (await bookingsStore.get(ticketId, {
+      type: "json",
+      consistency: "strong",
+    })) as BookingRecord | null;
 
-    if (!updated.length) {
+    if (!existing) {
       return Response.json({ error: "Booking not found." }, { status: 404 });
     }
 
-    return Response.json({ ok: true, booking: updated[0] });
+    const updated: BookingRecord = {
+      ...existing,
+      status,
+      updatedAt: new Date().toISOString(),
+    };
+    await bookingsStore.setJSON(ticketId, updated);
+
+    return Response.json({ ok: true, booking: updated });
   }
 
   if (req.method === "DELETE") {
@@ -143,17 +141,13 @@ export default async (req: Request) => {
       return Response.json({ error: "ticketId is required." }, { status: 400 });
     }
 
-    const deleted = await db.sql`
-      DELETE FROM bookings
-      WHERE UPPER(ticket_id) = ${ticketId}
-      RETURNING ticket_id AS "ticketId"
-    `;
-
-    if (!deleted.length) {
+    const existing = await bookingsStore.get(ticketId, { type: "json", consistency: "strong" });
+    if (!existing) {
       return Response.json({ error: "Booking not found." }, { status: 404 });
     }
 
-    return Response.json({ ok: true, deleted: deleted[0] });
+    await bookingsStore.delete(ticketId);
+    return Response.json({ ok: true, deleted: { ticketId } });
   }
 
   return Response.json({ error: "Method not allowed" }, { status: 405 });
