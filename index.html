@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Any Computer Solutions — Laptop &amp; PC Repair, SSD Upgrades &amp; IT Support | Karandih, Jamshedpur</title>
+  <meta name="description" content="Fast, reliable laptop &amp; computer repair, NVMe SSD &amp; RAM upgrades, Windows OS setup, virus removal, data recovery, custom PC builds, and remote IT support in Karandih, Jugsalai, and Jamshedpur." />
+  <meta name="theme-color" content="#070d1d" />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Tech Any Computer Solutions — Karandih, Jamshedpur" />
+  <meta property="og:description" content="Laptop &amp; Desktop Repair, Hardware Upgrades, Data Recovery &amp; Remote IT Support. Book online or connect directly on WhatsApp." />
+  <meta property="og:image" content="assets/cover.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Latest Google Fonts: Bricolage Grotesque + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- LocalBusiness Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ComputerStore",
+    "name": "Tech Any Computer Solutions",
+    "image": "assets/cover.jpg",
+    "logo": "assets/logo.jpg",
+    "telephone": "+91-7781955847",
+    "areaServed": [
+      "Karandih, Jugsalai, Jamshedpur, Jharkhand 831002",
+      "Jamshedpur, Jharkhand, India"
+    ],
+    "openingHours": "Mo-Sa 18:00-22:00",
+    "sameAs": [
+      "https://www.youtube.com/channel/UCUTZQCl3F_dCCey_AJEK4EA"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="status-pill" id="live-status-pill" aria-live="polite">
+        <span class="status-dot" id="live-status-dot"></span>
+        <span id="live-status-text">Checking live IST hours…</span>
+      </div>
+      <div class="top-bar-links">
+        <span class="top-area">Karandih • Jugsalai • Jamshedpur (831002)</span>
+        <a href="tel:+917781955847" class="top-phone">Call +91 77819 55847</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Tech Any Computer Solutions Home">
+        <img src="assets/logo.jpg" alt="Tech Any Computer Solutions" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">TECH ANY</span>
+          <span class="brand-sub">COMPUTER SOLUTIONS</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#kpi-lab" class="nav-link">Live KPI Lab</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#coverage" class="nav-link">Service Area</a>
+        <a href="#booking" class="nav-link">Book Repair</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Light or Dark Theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="https://wa.me/917781955847?text=Hi%20Tech%20Any%20Computer%20Solutions%2C%20I%20need%20help%20with%20my%20computer%2Flaptop." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm hide-mobile">
+          WhatsApp
+        </a>
+        <a href="#booking" class="btn btn-primary btn-sm hide-mobile">Book Slot</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Mobile Navigation" class="mobile-nav-list">
+        <a href="#kpi-lab" class="mobile-nav-link">Live KPI Lab</a>
+        <a href="#services" class="mobile-nav-link">Services</a>
+        <a href="#coverage" class="mobile-nav-link">Service Area</a>
+        <a href="#booking" class="mobile-nav-link">Book Repair</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+        <div class="mobile-drawer-ctas">
+          <a href="#booking" class="btn btn-primary mobile-cta-close">Book Service Slot</a>
+          <a href="https://wa.me/917781955847?text=Hi%20Tech%20Any%20Computer%20Solutions%2C%20I%20want%20to%20book%20a%20computer%20service." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Chat on WhatsApp</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-glow hero-glow-cyan" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-amber" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Karandih &amp; Jamshedpur's Trusted Tech Lab
+          </div>
+          <h1 class="hero-title">
+            Fast, Transparent <span class="text-gradient">Laptop &amp; PC Repair</span> Built for Speed.
+          </h1>
+          <p class="hero-subtitle">
+            From NVMe SSD &amp; RAM upgrades and motherboard diagnostics to clean Windows installs, data recovery, custom PCs, and remote IT support — honest engineering with live WhatsApp updates.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#booking" class="btn btn-primary btn-lg">
+              Book Repair Online
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#kpi-lab" class="btn btn-secondary btn-lg">
+              Calculate Upgrade KPI
+            </a>
+            <a href="https://wa.me/917781955847?text=Hi%20Tech%20Any%20Computer%20Solutions%2C%20I%20need%20a%20quick%20quote%20for%20my%20device." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+              WhatsApp +91 77819 55847
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-chip">
+              <span class="mono">Mon–Sat</span> 6:00 PM – 10:00 PM IST
+            </div>
+            <div class="trust-chip">
+              <span class="mono">24/7</span> WhatsApp &amp; Online Booking
+            </div>
+            <div class="trust-chip">
+              <span class="mono">Onsite + Remote</span> Jamshedpur &amp; India
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-media-frame glass-card">
+            <img src="assets/cover.jpg" alt="Tech Any Computer Solutions — Laptop and PC Repair Workstation" class="hero-cover-img" />
+            <div class="hero-floating-kpi">
+              <div class="floating-kpi-item">
+                <span class="floating-kpi-label">Boot Speed Boost</span>
+                <span class="floating-kpi-value mono text-cyan">Up to 8.5×</span>
+              </div>
+              <div class="floating-kpi-divider"></div>
+              <div class="floating-kpi-item">
+                <span class="floating-kpi-label">Standard SSD/OS</span>
+                <span class="floating-kpi-value mono text-amber">Same Day</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive KPI Metrics & Live Diagnostic Estimator -->
+    <section class="section" id="kpi-lab">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">// INTERACTIVE KPI &amp; BENCHMARK LAB</span>
+          <h2>Real Service Metrics &amp; Instant Upgrade Estimator</h2>
+          <p>Explore our workshop KPIs and calculate exact price estimates, turnaround hours, and performance gains before you book.</p>
+        </div>
+
+        <!-- 4 Animated KPI Stat Cards -->
+        <div class="kpi-grid">
+          <article class="kpi-card glass-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Devices Serviced</span>
+              <span class="kpi-badge kpi-badge-cyan mono">VERIFIED</span>
+            </div>
+            <div class="kpi-number mono" data-target="1250" data-suffix="+">0+</div>
+            <p class="kpi-desc">Laptops, desktops &amp; workstations diagnosed across Jamshedpur</p>
+            <div class="kpi-bar"><span style="width: 92%"></span></div>
+          </article>
+
+          <article class="kpi-card glass-card">
+            <div class="kpi-top">
+              <span class="kpi-label">First-Visit Fix Rate</span>
+              <span class="kpi-badge kpi-badge-green mono">+4.2% YoY</span>
+            </div>
+            <div class="kpi-number mono" data-target="98.4" data-decimals="1" data-suffix="%">0%</div>
+            <p class="kpi-desc">Resolved cleanly with root-cause hardware &amp; OS diagnostics</p>
+            <div class="kpi-bar"><span style="width: 98.4%"></span></div>
+          </article>
+
+          <article class="kpi-card glass-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Avg. SSD / OS Turnaround</span>
+              <span class="kpi-badge kpi-badge-amber mono">EXPRESS</span>
+            </div>
+            <div class="kpi-number mono" data-target="4" data-suffix=" hrs">0 hrs</div>
+            <p class="kpi-desc">Fast evening workbench turnaround for upgrades &amp; clean OS setup</p>
+            <div class="kpi-bar"><span style="width: 85%"></span></div>
+          </article>
+
+          <article class="kpi-card glass-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Data Safety Score</span>
+              <span class="kpi-badge kpi-badge-cyan mono">BACKUP FIRST</span>
+            </div>
+            <div class="kpi-number mono" data-target="100" data-suffix="%">0%</div>
+            <p class="kpi-desc">Verified drive cloning &amp; backup check prior to OS operations</p>
+            <div class="kpi-bar"><span style="width: 100%"></span></div>
+          </article>
+        </div>
+
+        <!-- Interactive KPI Estimator & Before/After Benchmark -->
+        <div class="estimator-shell glass-card">
+          <div class="estimator-left">
+            <div class="estimator-header">
+              <h3>Interactive Service &amp; Performance KPI Estimator</h3>
+              <p>Select your device and the issues or upgrades you need. Metrics update live.</p>
+            </div>
+
+            <div class="estimator-group">
+              <span class="estimator-label">1. Select Device Type</span>
+              <div class="device-pills" role="radiogroup" aria-label="Device Type">
+                <button type="button" class="pill-btn active" data-device="Laptop" data-multiplier="1">Laptop</button>
+                <button type="button" class="pill-btn" data-device="Desktop PC" data-multiplier="0.95">Desktop PC</button>
+                <button type="button" class="pill-btn" data-device="Custom / Gaming PC" data-multiplier="1.15">Custom / Gaming PC</button>
+                <button type="button" class="pill-btn" data-device="Office Workstation" data-multiplier="1.1">Office Workstation</button>
+              </div>
+            </div>
+
+            <div class="estimator-group">
+              <span class="estimator-label">2. Toggle Services / Upgrades</span>
+              <div class="service-checklist" id="estimator-checklist">
+                <label class="check-tile">
+                  <input type="checkbox" value="NVMe / SATA SSD Upgrade" data-min="1800" data-max="4200" data-hours="3" data-speed="65" data-boot="75" checked />
+                  <span class="check-tile-body">
+                    <strong>NVMe / SATA SSD Upgrade</strong>
+                    <small class="mono">₹1,800 – ₹4,200 • +65% Speed KPI</small>
+                  </span>
+                </label>
+
+                <label class="check-tile">
+                  <input type="checkbox" value="RAM Upgrade (8GB / 16GB)" data-min="1500" data-max="3800" data-hours="1" data-speed="25" data-boot="10" />
+                  <span class="check-tile-body">
+                    <strong>RAM Boost (8GB / 16GB)</strong>
+                    <small class="mono">₹1,500 – ₹3,800 • +25% Multitasking</small>
+                  </span>
+                </label>
+
+                <label class="check-tile">
+                  <input type="checkbox" value="Windows OS & Drivers Setup" data-min="499" data-max="899" data-hours="2" data-speed="20" data-boot="25" checked />
+                  <span class="check-tile-body">
+                    <strong>Windows OS &amp; Drivers Setup</strong>
+                    <small class="mono">₹499 – ₹899 • Clean Boot</small>
+                  </span>
+                </label>
+
+                <label class="check-tile">
+                  <input type="checkbox" value="Thermal Paste & Cooling Cleanup" data-min="450" data-max="850" data-hours="2" data-speed="15" data-boot="5" />
+                  <span class="check-tile-body">
+                    <strong>Thermal Paste &amp; Fan Service</strong>
+                    <small class="mono">₹450 – ₹850 • -15°C Temps</small>
+                  </span>
+                </label>
+
+                <label class="check-tile">
+                  <input type="checkbox" value="Virus & Malware Removal" data-min="399" data-max="799" data-hours="2" data-speed="18" data-boot="15" />
+                  <span class="check-tile-body">
+                    <strong>Virus &amp; Malware Cleanup</strong>
+                    <small class="mono">₹399 – ₹799 • Hardened Security</small>
+                  </span>
+                </label>
+
+                <label class="check-tile">
+                  <input type="checkbox" value="Data Recovery & Backup" data-min="799" data-max="2999" data-hours="6" data-speed="5" data-boot="0" />
+                  <span class="check-tile-body">
+                    <strong>Data Recovery &amp; Backup</strong>
+                    <small class="mono">₹799 – ₹2,999 • Drive Safe</small>
+                  </span>
+                </label>
+
+                <label class="check-tile">
+                  <input type="checkbox" value="Hardware Repair (Screen/Battery/Keyboard)" data-min="1200" data-max="5500" data-hours="5" data-speed="10" data-boot="0" />
+                  <span class="check-tile-body">
+                    <strong>Screen / Battery / Keyboard</strong>
+                    <small class="mono">₹1,200 – ₹5,500 • OEM Grade</small>
+                  </span>
+                </label>
+
+                <label class="check-tile">
+                  <input type="checkbox" value="Remote IT Troubleshooting" data-min="299" data-max="599" data-hours="1" data-speed="12" data-boot="10" />
+                  <span class="check-tile-body">
+                    <strong>Remote IT Support</strong>
+                    <small class="mono">₹299 – ₹599 • Live Online Fix</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="estimator-right">
+            <div class="live-output-panel">
+              <div class="output-header">
+                <span class="mono output-tag">LIVE KPI PROJECTION</span>
+                <span class="mono output-device" id="est-device-label">Laptop</span>
+              </div>
+
+              <div class="output-kpi-row">
+                <div class="output-metric">
+                  <span class="metric-caption">Estimated Investment</span>
+                  <div class="metric-val mono" id="est-cost">₹2,299 – ₹5,099</div>
+                </div>
+                <div class="output-metric">
+                  <span class="metric-caption">Est. Turnaround</span>
+                  <div class="metric-val mono text-amber" id="est-time">~5 hrs</div>
+                </div>
+              </div>
+
+              <!-- Interactive Performance Gauge Bars -->
+              <div class="gauge-block">
+                <div class="gauge-head">
+                  <span>Projected Speed &amp; Responsiveness Gain</span>
+                  <strong class="mono text-cyan" id="est-speed-pct">+85%</strong>
+                </div>
+                <div class="gauge-track">
+                  <div class="gauge-fill gauge-cyan" id="est-speed-bar" style="width: 85%"></div>
+                </div>
+              </div>
+
+              <div class="gauge-block">
+                <div class="gauge-head">
+                  <span>Windows Boot Time (Before → After)</span>
+                  <strong class="mono text-green" id="est-boot-label">95s → 14s</strong>
+                </div>
+                <div class="boot-compare">
+                  <div class="boot-row">
+                    <span class="mono">Before</span>
+                    <div class="boot-track"><div class="boot-bar-old" style="width: 95%"></div></div>
+                    <span class="mono">95s</span>
+                  </div>
+                  <div class="boot-row">
+                    <span class="mono">After</span>
+                    <div class="boot-track"><div class="boot-bar-new" id="est-boot-bar" style="width: 15%"></div></div>
+                    <span class="mono" id="est-boot-after">14s</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="estimator-summary-list" id="est-selected-summary">
+                Selected: NVMe / SATA SSD Upgrade, Windows OS &amp; Drivers Setup
+              </div>
+
+              <div class="estimator-actions">
+                <button type="button" class="btn btn-primary" id="apply-estimate-btn">
+                  Book This Configuration
+                </button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="est-whatsapp-btn">
+                  Send Quote to WhatsApp
+                </a>
+              </div>
+              <p class="estimator-note">*Final quote confirmed after free 5-minute physical or remote diagnostic check.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Photo Showcase -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">// SPECIALIZED SERVICES</span>
+          <h2>Complete Hardware, Software &amp; Upgrade Solutions</h2>
+          <p>Filter by service category and click any card to pre-fill your booking slot.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Service Categories">
+          <button type="button" class="filter-btn active" data-filter="all">All Services (7)</button>
+          <button type="button" class="filter-btn" data-filter="hardware">Hardware &amp; Repair</button>
+          <button type="button" class="filter-btn" data-filter="upgrades">Speed &amp; Upgrades</button>
+          <button type="button" class="filter-btn" data-filter="software">Software &amp; Data</button>
+          <button type="button" class="filter-btn" data-filter="custom">Custom PC &amp; Remote</button>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <article class="service-card glass-card" data-category="hardware">
+            <div class="service-img-wrap">
+              <img src="assets/repair-bench.jpg" alt="Laptop and Desktop Repair Workbench" loading="lazy" />
+              <span class="service-tag mono">HARDWARE</span>
+            </div>
+            <div class="service-body">
+              <h3>Laptop &amp; Desktop Repair</h3>
+              <p>Complete motherboard diagnostics, hinge &amp; screen replacement, keyboard swaps, battery &amp; DC jack fixes in Karandih &amp; Jamshedpur.</p>
+              <div class="service-meta mono">
+                <span>From ₹499</span>
+                <span>• Same / Next Day</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-select-service" data-service="Laptop & Desktop Repair">Select for Booking →</button>
+            </div>
+          </article>
+
+          <article class="service-card glass-card" data-category="upgrades">
+            <div class="service-img-wrap">
+              <img src="assets/hardware-upgrade.jpg" alt="NVMe SSD and RAM Hardware Upgrade" loading="lazy" />
+              <span class="service-tag mono">BESTSELLER</span>
+            </div>
+            <div class="service-body">
+              <h3>NVMe SSD &amp; RAM Upgrades</h3>
+              <p>Turn a sluggish 2-minute boot laptop into a 12-second powerhouse with genuine NVMe/SATA SSD &amp; DDR4/DDR5 RAM upgrades + OS migration.</p>
+              <div class="service-meta mono">
+                <span>From ₹1,800</span>
+                <span>• 2–4 Hours</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-select-service" data-service="SSD & RAM Upgrades">Select for Booking →</button>
+            </div>
+          </article>
+
+          <article class="service-card glass-card" data-category="custom">
+            <div class="service-img-wrap">
+              <img src="assets/custom-pc.jpg" alt="Custom PC Build and Workstation Setup" loading="lazy" />
+              <span class="service-tag mono">CUSTOM BUILD</span>
+            </div>
+            <div class="service-body">
+              <h3>Custom PC Building</h3>
+              <p>Tailored workstation, office, editing, and gaming PC builds with airflow planning, clean cable management, BIOS tuning &amp; stress testing.</p>
+              <div class="service-meta mono">
+                <span>Assembly ₹999+</span>
+                <span>• Custom Spec</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-select-service" data-service="Custom PC Building">Select for Booking →</button>
+            </div>
+          </article>
+
+          <article class="service-card glass-card" data-category="software">
+            <div class="service-body">
+              <div class="service-icon mono">OS</div>
+              <h3>OS Installation &amp; Troubleshooting</h3>
+              <p>Clean Windows 10/11 or Linux installation, genuine driver setup, BSOD crash diagnosis, and slow-system optimization without losing important files.</p>
+              <div class="service-meta mono">
+                <span>From ₹499</span>
+                <span>• 1–2 Hours</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-select-service" data-service="OS Installation & Software Troubleshooting">Select for Booking →</button>
+            </div>
+          </article>
+
+          <article class="service-card glass-card" data-category="software">
+            <div class="service-body">
+              <div class="service-icon mono">SEC</div>
+              <h3>Virus &amp; Malware Removal</h3>
+              <p>Deep removal of trojans, ransomware traces, browser hijackers, and adware, plus firewall &amp; Windows Defender security hardening.</p>
+              <div class="service-meta mono">
+                <span>From ₹399</span>
+                <span>• 1–2 Hours</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-select-service" data-service="Virus & Malware Removal">Select for Booking →</button>
+            </div>
+          </article>
+
+          <article class="service-card glass-card" data-category="software">
+            <div class="service-body">
+              <div class="service-icon mono">DATA</div>
+              <h3>Data Recovery &amp; Backup Setup</h3>
+              <p>Recover crucial documents, photos, and project files from corrupted partitions or non-booting laptops, plus automated backup setup.</p>
+              <div class="service-meta mono">
+                <span>From ₹799</span>
+                <span>• Safe Extraction</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-select-service" data-service="Data Recovery & Backup Setup">Select for Booking →</button>
+            </div>
+          </article>
+
+          <article class="service-card glass-card" data-category="custom">
+            <div class="service-body">
+              <div class="service-icon mono">LIVE</div>
+              <h3>Remote IT Support</h3>
+              <p>Fast remote desktop troubleshooting anywhere in India for software errors, printer/network issues, driver conflicts, and tune-ups.</p>
+              <div class="service-meta mono">
+                <span>From ₹299</span>
+                <span>• Instant Session</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-select-service" data-service="Remote IT Support">Select for Booking →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Coverage & YouTube Tech Channel -->
+    <section class="section" id="coverage">
+      <div class="container coverage-grid">
+        <div class="coverage-card glass-card">
+          <span class="section-kicker mono">// SERVICE AREA COVERAGE</span>
+          <h2>Karandih, Jugsalai &amp; Jamshedpur Coverage Checker</h2>
+          <p>Check service availability, estimated response window, and onsite vs. remote support options for your area.</p>
+
+          <div class="area-chips" id="area-chips">
+            <button type="button" class="area-chip active" data-area="Karandih (831002)" data-eta="15–30 mins" data-mode="Priority Doorstep & Pickup">Karandih (831002)</button>
+            <button type="button" class="area-chip" data-area="Jugsalai" data-eta="20–40 mins" data-mode="Doorstep & Pickup">Jugsalai</button>
+            <button type="button" class="area-chip" data-area="Parsudih" data-eta="20–40 mins" data-mode="Doorstep & Pickup">Parsudih</button>
+            <button type="button" class="area-chip" data-area="Bistupur" data-eta="30–45 mins" data-mode="Scheduled Onsite / Pickup">Bistupur</button>
+            <button type="button" class="area-chip" data-area="Sakchi" data-eta="30–50 mins" data-mode="Scheduled Onsite / Pickup">Sakchi</button>
+            <button type="button" class="area-chip" data-area="Kadma / Sonari" data-eta="35–55 mins" data-mode="Scheduled Onsite / Pickup">Kadma / Sonari</button>
+            <button type="button" class="area-chip" data-area="Telco / Golmuri" data-eta="35–60 mins" data-mode="Scheduled Onsite / Pickup">Telco / Golmuri</button>
+            <button type="button" class="area-chip" data-area="Adityapur / Mango" data-eta="45–60 mins" data-mode="Scheduled Pickup">Adityapur / Mango</button>
+            <button type="button" class="area-chip" data-area="Anywhere in India (Remote)" data-eta="10 mins online" data-mode="Remote Screen Support">Remote (All India)</button>
+          </div>
+
+          <div class="area-result" id="area-result">
+            <div>
+              <span class="area-result-label">Selected Zone</span>
+              <strong id="area-name">Karandih (831002)</strong>
+            </div>
+            <div>
+              <span class="area-result-label">Service Mode</span>
+              <strong id="area-mode" class="text-cyan">Priority Doorstep &amp; Pickup</strong>
+            </div>
+            <div>
+              <span class="area-result-label">Est. Response</span>
+              <strong id="area-eta" class="mono text-amber">15–30 mins</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="youtube-card glass-card">
+          <span class="section-kicker mono">// TECH ANY YOUTUBE CHANNEL</span>
+          <h2>Free Troubleshooting Guides &amp; Tech Tips</h2>
+          <p>
+            Watch real repair walkthroughs, Windows optimization tutorials, and honest hardware advice on our official YouTube channel before you even book.
+          </p>
+          <ul class="yt-highlights">
+            <li>Step-by-step Windows &amp; driver troubleshooting</li>
+            <li>SSD &amp; RAM upgrade benchmarks</li>
+            <li>Laptop maintenance &amp; thermal care guides</li>
+          </ul>
+          <div class="yt-actions">
+            <a href="https://www.youtube.com/channel/UCUTZQCl3F_dCCey_AJEK4EA" target="_blank" rel="noopener noreferrer" class="btn btn-danger">
+              Visit YouTube Channel ↗
+            </a>
+            <a href="https://www.google.com/search?q=TECH+ANY+COMPUTER+SOLUTIONS" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              View Google Profile ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Working Booking Section (Netlify Forms + LocalStorage Ticket + WhatsApp Handoff) -->
+    <section class="section section-alt" id="booking">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker mono">// INSTANT SERVICE BOOKING</span>
+          <h2>Book Your Repair or Upgrade Slot</h2>
+          <p>Submit your request online to generate a confirmed booking ticket — and optionally send it straight to WhatsApp in one tap.</p>
+        </div>
+
+        <div class="booking-grid">
+          <div class="booking-form-card glass-card">
+            <form
+              id="booking-form"
+              name="service-booking"
+              method="POST"
+              action="/thank-you"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              novalidate
+            >
+              <input type="hidden" name="form-name" value="service-booking" />
+              <input type="hidden" name="ticket-id" id="hidden-ticket-id" value="" />
+              <input type="hidden" name="subject" value="New Booking Request — Tech Any Computer Solutions" />
+              <p class="sr-only" hidden>
+                <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+              </p>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="cust-name">Full Name *</label>
+                  <input type="text" id="cust-name" name="name" placeholder="e.g. Rahul Sharma" required minlength="2" />
+                  <span class="field-error" id="err-name"></span>
+                </div>
+                <div class="form-field">
+                  <label for="cust-phone">Mobile / WhatsApp Number *</label>
+                  <input type="tel" id="cust-phone" name="phone" placeholder="10-digit mobile (e.g. 9876543210)" required maxlength="14" />
+                  <span class="field-error" id="err-phone"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="cust-area">Locality / Area *</label>
+                  <select id="cust-area" name="area" required>
+                    <option value="Karandih, Jamshedpur (831002)">Karandih, Jamshedpur (831002)</option>
+                    <option value="Jugsalai, Jamshedpur">Jugsalai, Jamshedpur</option>
+                    <option value="Parsudih, Jamshedpur">Parsudih, Jamshedpur</option>
+                    <option value="Bistupur, Jamshedpur">Bistupur, Jamshedpur</option>
+                    <option value="Sakchi, Jamshedpur">Sakchi, Jamshedpur</option>
+                    <option value="Kadma / Sonari, Jamshedpur">Kadma / Sonari, Jamshedpur</option>
+                    <option value="Telco / Golmuri, Jamshedpur">Telco / Golmuri, Jamshedpur</option>
+                    <option value="Adityapur / Mango, Jamshedpur">Adityapur / Mango, Jamshedpur</option>
+                    <option value="Remote Support (Online)">Remote Support (Online)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="cust-device">Device Type *</label>
+                  <select id="cust-device" name="device" required>
+                    <option value="Laptop">Laptop</option>
+                    <option value="Desktop PC">Desktop PC</option>
+                    <option value="Custom / Gaming PC">Custom / Gaming PC</option>
+                    <option value="Office Workstation">Office Workstation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="cust-service">Primary Service *</label>
+                  <select id="cust-service" name="service" required>
+                    <option value="Laptop & Desktop Repair">Laptop &amp; Desktop Repair</option>
+                    <option value="SSD & RAM Upgrades">SSD &amp; RAM Upgrades</option>
+                    <option value="OS Installation & Software Troubleshooting">OS Installation &amp; Software Troubleshooting</option>
+                    <option value="Virus & Malware Removal">Virus &amp; Malware Removal</option>
+                    <option value="Data Recovery & Backup Setup">Data Recovery &amp; Backup Setup</option>
+                    <option value="Custom PC Building">Custom PC Building</option>
+                    <option value="Remote IT Support">Remote IT Support</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="cust-mode">Service Mode *</label>
+                  <select id="cust-mode" name="mode" required>
+                    <option value="Doorstep / Pickup (Karandih & Jamshedpur)">Doorstep / Pickup (Karandih &amp; Jamshedpur)</option>
+                    <option value="Evening Express (6:00 PM – 10:00 PM)">Evening Express (6:00 PM – 10:00 PM)</option>
+                    <option value="Remote Online Session">Remote Online Session</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="cust-date">Preferred Date *</label>
+                  <input type="date" id="cust-date" name="preferred-date" required />
+                  <span class="field-error" id="err-date"></span>
+                </div>
+                <div class="form-field">
+                  <label for="cust-slot">Preferred Time Slot *</label>
+                  <select id="cust-slot" name="time-slot" required>
+                    <option value="6:00 PM – 7:30 PM (Evening Open Hours)">6:00 PM – 7:30 PM (Evening Open Hours)</option>
+                    <option value="7:30 PM – 9:00 PM (Evening Open Hours)">7:30 PM – 9:00 PM (Evening Open Hours)</option>
+                    <option value="9:00 PM – 10:00 PM (Late Evening)">9:00 PM – 10:00 PM (Late Evening)</option>
+                    <option value="Daytime Callback / Advance Drop-off">Daytime Callback / Advance Drop-off</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="cust-notes">Issue Description / Model &amp; Notes</label>
+                <textarea id="cust-notes" name="notes" rows="3" placeholder="e.g. HP Pavilion laptop running slow, need 512GB NVMe SSD + Windows 11 clean setup..."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg" id="submit-booking-btn">
+                  Confirm Booking Slot
+                </button>
+                <button type="button" class="btn btn-whatsapp btn-lg" id="direct-whatsapp-booking-btn">
+                  Book via WhatsApp Directly
+                </button>
+              </div>
+              <p class="form-status-note" id="form-status-note" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Live Booking Ticket & Recent Bookings Panel -->
+          <aside class="booking-sidebar">
+            <div class="ticket-card glass-card" id="booking-confirmation-card" hidden>
+              <div class="ticket-header">
+                <span class="badge badge-success">BOOKING CONFIRMED</span>
+                <span class="mono ticket-id" id="confirmed-ticket-id">TA-0000</span>
+              </div>
+              <h3>Your Slot Is Reserved</h3>
+              <p id="confirmed-summary" class="ticket-summary"></p>
+              <div class="ticket-actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="confirmed-whatsapp-link">
+                  Send Ticket to WhatsApp (+91 77819 55847)
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-ticket-btn">Copy Ticket Details</button>
+              </div>
+            </div>
+
+            <div class="contact-panel glass-card">
+              <h3>Direct Support &amp; Hours</h3>
+              <div class="contact-list">
+                <div class="contact-row">
+                  <span class="contact-key">Phone / WhatsApp</span>
+                  <a href="tel:+917781955847" class="mono">+91 77819 55847</a>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-key">Service Hub</span>
+                  <span>Karandih, Jugsalai, Jamshedpur (831002)</span>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-key">Active Hours</span>
+                  <span class="mono">Mon–Sat: 6:00 PM – 10:00 PM</span>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-key">Sunday</span>
+                  <span>Closed (WhatsApp Booking Open)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="history-panel glass-card">
+              <div class="history-head">
+                <h4>Recent Bookings (This Browser)</h4>
+                <button type="button" class="text-btn" id="clear-bookings-btn">Clear</button>
+              </div>
+              <div id="saved-bookings-list" class="saved-bookings-list">
+                <p class="empty-history">No bookings yet. Submit the form to generate a ticket.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="section-kicker mono">// FREQUENTLY ASKED QUESTIONS</span>
+          <h2>Quick Answers Before You Book</h2>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Do you offer doorstep pickup or onsite service in Karandih &amp; Jamshedpur?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! We serve Karandih (831002), Jugsalai, Parsudih, Bistupur, Sakchi, Kadma, Sonari, Telco, Adityapur, and Mango with scheduled doorstep visits/pickup, plus remote online support across India.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Will my data stay safe during an SSD upgrade or Windows reinstallation?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Yes. Before formatting or migrating any drive, we verify your critical folders and perform a clean backup or direct disk clone whenever the drive is healthy.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What if I need urgent help outside 6:00 PM – 10:00 PM?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Online booking and WhatsApp (+91 77819 55847) are open 24/7. You can select "Daytime Callback / Advance Drop-off" in the booking form or message us on WhatsApp anytime.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How much does an SSD upgrade improve an old laptop?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Replacing a traditional spinning HDD with an NVMe or SATA SSD typically cuts Windows boot time from 60–120 seconds down to 12–18 seconds and makes apps open nearly instantaneously.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <img src="assets/logo.jpg" alt="Tech Any Computer Solutions" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">TECH ANY</span>
+            <span class="brand-sub">COMPUTER SOLUTIONS</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Reliable computer &amp; laptop repair, hardware upgrades, data recovery, and IT support serving Karandih, Jugsalai &amp; Jamshedpur, Jharkhand.
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#kpi-lab">Interactive KPI Lab</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#coverage">Service Areas</a></li>
+          <li><a href="#booking">Book Repair</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/917781955847" target="_blank" rel="noopener noreferrer">WhatsApp: +91 77819 55847</a></li>
+          <li><a href="tel:+917781955847">Call: 077819 55847</a></li>
+          <li><a href="https://www.youtube.com/channel/UCUTZQCl3F_dCCey_AJEK4EA" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.google.com/search?q=TECH+ANY+COMPUTER+SOLUTIONS" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="footer-year">2026</span> Tech Any Computer Solutions • Karandih, Jamshedpur</span>
+      <span class="mono">Mon–Sat 6:00 PM – 10:00 PM IST</span>
+    </div>
+  </footer>
+
+  <!-- Floating Interactive WhatsApp Quick-Connect Widget -->
+  <div class="wa-widget" id="wa-widget">
+    <div class="wa-popup glass-card" id="wa-popup" hidden role="dialog" aria-label="WhatsApp Quick Chat">
+      <div class="wa-popup-header">
+        <div class="wa-avatar-wrap">
+          <img src="assets/logo.jpg" alt="Tech Any" />
+          <span class="wa-online-dot"></span>
+        </div>
+        <div>
+          <strong>Tech Any Support</strong>
+          <small>Typically replies fast on WhatsApp</small>
+        </div>
+        <button type="button" class="wa-close" id="wa-close-btn" aria-label="Close WhatsApp popup">×</button>
+      </div>
+      <div class="wa-popup-body">
+        <p class="wa-greeting">Hi! Choose a quick topic or type your issue to chat directly on WhatsApp (+91 77819 55847):</p>
+        <div class="wa-quick-pills">
+          <button type="button" class="wa-quick-pill" data-msg="Hi Tech Any, my laptop/PC needs repair in Jamshedpur.">Laptop / PC Repair</button>
+          <button type="button" class="wa-quick-pill" data-msg="Hi Tech Any, I want a quote for an SSD + RAM upgrade.">SSD / RAM Upgrade</button>
+          <button type="button" class="wa-quick-pill" data-msg="Hi Tech Any, I need urgent data recovery / Windows help.">Data Recovery / OS</button>
+          <button type="button" class="wa-quick-pill" data-msg="Hi Tech Any, I want to book remote IT support.">Remote Support</button>
+        </div>
+        <div class="wa-input-row">
+          <input type="text" id="wa-custom-input" placeholder="Type your device issue..." aria-label="Custom WhatsApp message" />
+          <button type="button" class="btn btn-whatsapp btn-sm" id="wa-send-btn">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="wa-fab" id="wa-fab" aria-label="Open WhatsApp Quick Chat" aria-expanded="false" aria-controls="wa-popup">
+      <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true">
+        <path d="M16 3C8.82 3 3 8.82 3 16c0 2.46.69 4.76 1.88 6.72L3 29l6.47-1.83A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.16 0-4.23-.64-5.99-1.84l-.43-.28-3.84 1.09 1.1-3.74-.29-.45A10.56 10.56 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.8-7.9c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.48 4.84.76.33 1.36.53 1.82.68.77.24 1.47.21 2.02.13.62-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/>
+      </svg>
+      <span class="wa-fab-label">WhatsApp</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
