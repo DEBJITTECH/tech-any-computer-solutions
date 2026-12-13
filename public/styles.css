@@ -1201,7 +1201,7 @@ html[data-theme="light"] .live-output-panel {
 .wa-widget {
   position: fixed;
   right: 1.25rem;
-  bottom: 1.25rem;
+  bottom: 4.25rem;
   z-index: 50;
   display: flex;
   flex-direction: column;
